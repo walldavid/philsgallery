@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sample-tide",
+    "src": "images/sample-tide.svg",
+    "title": "Evening Tide",
+    "year": "2025",
+    "medium": "Oil on canvas",
+    "dimensions": "80 × 100 cm",
+    "description": "Placeholder artwork. Replace this with a real piece using the upload page."
+  },
+  {
+    "id": "sample-field",
+    "src": "images/sample-field.svg",
+    "title": "The Long Field",
+    "year": "2024",
+    "medium": "Acrylic on board",
+    "dimensions": "120 × 80 cm",
+    "description": "Placeholder artwork. Late summer light across a fallow field, painted from memory."
+  },
+  {
+    "id": "sample-still",
+    "src": "images/sample-still.svg",
+    "title": "Still Life with Oranges",
+    "year": "2024",
+    "medium": "Gouache on paper",
+    "dimensions": "45 × 45 cm",
+    "description": "Placeholder artwork."
+  }
+]

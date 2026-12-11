@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Upload Artwork</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231f1d1a%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%225%22 fill=%22%23c8553d%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Upload Artwork</h1>
+    <p class="tagline"><a class="back-link" href="./">← Back to gallery</a></p>
+  </header>
+
+  <main class="admin">
+    <details class="panel" id="settings-panel">
+      <summary>GitHub connection settings</summary>
+      <p><small>Saved only in this browser. See README for how to create the access token.</small></p>
+      <form id="settings-form">
+        <div class="row">
+          <div class="field">
+            <label for="owner">GitHub username</label>
+            <input type="text" id="owner" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="repo">Repository name</label>
+            <input type="text" id="repo" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="branch">Branch</label>
+            <input type="text" id="branch" value="main" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="token">Access token</label>
+          <input type="password" id="token" autocomplete="off" required>
+          <small>Fine-grained token with “Contents: Read and write” on this one repository.</small>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Save settings</button>
+          <button class="btn secondary" type="button" id="forget">Forget token</button>
+        </div>
+        <p class="msg" id="settings-msg"></p>
+      </form>
+    </details>
+
+    <section class="panel">
+      <h2>New piece</h2>
+      <form id="upload-form">
+        <div class="field">
+          <label for="image">Image</label>
+          <input type="file" id="image" accept="image/*" required>
+          <small>Large photos are automatically resized to 2000px on the long edge.</small>
+          <div class="preview" id="preview"></div>
+        </div>
+        <div class="field">
+          <label for="title">Title</label>
+          <input type="text" id="title" required maxlength="120">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="year">Year</label>
+            <input type="text" id="year" maxlength="20" placeholder="2026">
+          </div>
+          <div class="field">
+            <label for="medium">Medium</label>
+            <input type="text" id="medium" maxlength="120" placeholder="Oil on canvas">
+          </div>
+          <div class="field">
+            <label for="dimensions">Size</label>
+            <input type="text" id="dimensions" maxlength="60" placeholder="60 × 80 cm">
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" maxlength="2000" placeholder="The story behind the piece, technique, availability…"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="publish">Publish to gallery</button>
+          <button class="btn secondary" type="button" id="export">Download files instead</button>
+        </div>
+        <p class="msg" id="upload-msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
