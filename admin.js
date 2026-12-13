@@ -1,6 +1,6 @@
-// Upload page: resizes the image in the browser, then commits it and an updated
-// gallery.json to the GitHub repo that hosts the site (GitHub Pages).
-// The upload layer is isolated in `GitHubStore` so it can be swapped for another backend.
+// Manage page: add, edit and remove paintings. Images are resized in the browser,
+// then committed with an updated gallery.json to the GitHub repo behind GitHub Pages.
+// The storage layer is isolated in `GitHubStore` so it can be swapped for another backend.
 (function () {
   const MAX_EDGE = 2000;
   const JPEG_QUALITY = 0.85;
@@ -32,6 +32,8 @@
   $('token').value = settings.token || '';
   if (!settings.token) $('settings-panel').open = true;
 
+  const connected = () => Boolean(settings.owner && settings.repo && settings.token);
+
   function setMsg(el, text, kind) {
     el.textContent = text;
     el.className = `msg ${kind || 'info'}`;
@@ -47,6 +49,7 @@
     });
     const ok = saveSettings(settings);
     setMsg($('settings-msg'), ok ? 'Saved.' : 'Saved for this visit only (browser storage is blocked).', ok ? 'ok' : 'info');
+    refreshList();
   });
 
   $('forget').addEventListener('click', () => {
@@ -57,7 +60,7 @@
   });
 
   // ---------- Image handling ----------
-  let prepared = null; // { blob, ext, previewUrl }
+  let prepared = null; // { blob, ext, width, height, previewUrl }
 
   function loadImage(file) {
     return new Promise((resolve, reject) => {
@@ -70,11 +73,11 @@
   }
 
   async function prepareImage(file) {
-    // Keep vector/animated formats untouched.
-    if (file.type === 'image/svg+xml') return { blob: file, ext: 'svg' };
-    if (file.type === 'image/gif') return { blob: file, ext: 'gif' };
-
     const img = await loadImage(file);
+    // Keep vector/animated formats untouched.
+    if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+      return { blob: file, ext: file.type === 'image/gif' ? 'gif' : 'svg', width: img.naturalWidth, height: img.naturalHeight };
+    }
     const scale = Math.min(1, MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
     const w = Math.round(img.naturalWidth * scale);
     const h = Math.round(img.naturalHeight * scale);
@@ -87,23 +90,33 @@
     ctx.drawImage(img, 0, 0, w, h);
     const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', JPEG_QUALITY));
     if (!blob) throw new Error('Could not process the image.');
-    return { blob, ext: 'jpg' };
+    return { blob, ext: 'jpg', width: w, height: h };
+  }
+
+  function showPreview(src) {
+    const preview = $('preview');
+    preview.textContent = '';
+    if (!src) return;
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Preview';
+    preview.append(img);
+  }
+
+  function clearPrepared() {
+    if (prepared && prepared.previewUrl) URL.revokeObjectURL(prepared.previewUrl);
+    prepared = null;
   }
 
   $('image').addEventListener('change', async () => {
     const file = $('image').files[0];
-    const preview = $('preview');
-    preview.textContent = '';
-    if (prepared && prepared.previewUrl) URL.revokeObjectURL(prepared.previewUrl);
-    prepared = null;
+    clearPrepared();
+    showPreview(editing ? editing.src : null);
     if (!file) return;
     try {
       prepared = await prepareImage(file);
       prepared.previewUrl = URL.createObjectURL(prepared.blob);
-      const img = document.createElement('img');
-      img.src = prepared.previewUrl;
-      img.alt = 'Preview';
-      preview.append(img);
+      showPreview(prepared.previewUrl);
       if (!$('title').value) $('title').value = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
     } catch (err) {
       setMsg($('upload-msg'), err.message, 'err');
@@ -134,10 +147,8 @@
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'artwork';
   }
 
-  function readEntry(id, src) {
+  function readFields() {
     return {
-      id,
-      src,
       title: $('title').value.trim(),
       year: $('year').value.trim(),
       medium: $('medium').value.trim(),
@@ -176,61 +187,187 @@
       });
     },
 
+    async deleteFile(path, message) {
+      const meta = await this.request(`${path}?ref=${encodeURIComponent(settings.branch)}`);
+      return this.request(path, {
+        method: 'DELETE',
+        body: JSON.stringify({ message, sha: meta.sha, branch: settings.branch }),
+      });
+    },
+
     async getManifest() {
       const data = await this.request(`gallery.json?ref=${encodeURIComponent(settings.branch)}`);
       return { items: JSON.parse(base64ToUtf8(data.content)), sha: data.sha };
     },
 
-    async addArtwork(imagePath, imageBase64, buildEntry) {
-      await this.putFile(imagePath, imageBase64, `Add image ${imagePath}`);
-      // Read-modify-write the manifest; retry once if it changed underneath us.
+    // Read-modify-write gallery.json; `change` mutates the array and returns a commit message.
+    // Retries once if someone else changed the file in between.
+    async updateManifest(change) {
       for (let attempt = 0; attempt < 2; attempt++) {
         const { items, sha } = await this.getManifest();
-        const entry = buildEntry();
-        items.push(entry);
+        const message = change(items);
         try {
-          await this.putFile('gallery.json', utf8ToBase64(JSON.stringify(items, null, 2) + '\n'), `Add "${entry.title}" to gallery`, sha);
-          return entry;
+          await this.putFile('gallery.json', utf8ToBase64(JSON.stringify(items, null, 2) + '\n'), message, sha);
+          return items;
         } catch (err) {
           if (attempt === 0 && (err.status === 409 || err.status === 422)) continue;
           throw err;
         }
       }
     },
+
+    async uploadImage(id, p) {
+      const path = `images/${id}.${p.ext}`;
+      await this.putFile(path, await blobToBase64(p.blob), `Add image ${path}`);
+      return path;
+    },
   };
 
   function friendlyError(err) {
     if (err.status === 401) return 'The access token was rejected. Check it in the settings above.';
     if (err.status === 403) return 'The token does not have permission to write to this repository (needs Contents: Read and write).';
-    if (err.status === 404) return 'Repository, branch or gallery.json not found. Check the settings above.';
+    if (err.status === 404) return 'Repository, branch or file not found. Check the settings above.';
     return err.message || 'Something went wrong.';
   }
 
-  // ---------- Publish ----------
+  // ---------- Painting list (manage) ----------
+  let currentItems = [];
+
+  async function fetchItems() {
+    if (connected()) {
+      try { return (await GitHubStore.getManifest()).items; } catch (err) { console.warn(err); }
+    }
+    const res = await fetch(`gallery.json?v=${Date.now()}`);
+    return res.ok ? res.json() : [];
+  }
+
+  function renderList(items) {
+    currentItems = items;
+    const list = $('manage-list');
+    list.textContent = '';
+    items.slice().reverse().forEach((art) => {
+      const li = document.createElement('li');
+      const img = document.createElement('img');
+      img.src = art.src;
+      img.alt = '';
+      img.loading = 'lazy';
+      const text = document.createElement('div');
+      const t = document.createElement('div');
+      t.className = 't';
+      t.textContent = art.title || 'Untitled';
+      const s = document.createElement('div');
+      s.className = 's';
+      s.textContent = [art.year, art.medium, art.dimensions].filter(Boolean).join(' · ') || 'No details yet';
+      text.append(t, s);
+      const btns = document.createElement('div');
+      btns.className = 'btns';
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'btn secondary btn-sm';
+      edit.textContent = 'Edit';
+      edit.addEventListener('click', () => startEdit(art));
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn secondary btn-sm';
+      del.textContent = 'Remove';
+      del.addEventListener('click', () => removeArt(art, del));
+      btns.append(edit, del);
+      li.append(img, text, btns);
+      list.append(li);
+    });
+    if (!items.length) setMsg($('manage-msg'), 'No paintings yet.', 'info');
+  }
+
+  async function refreshList() {
+    try { renderList(await fetchItems()); } catch (err) { setMsg($('manage-msg'), friendlyError(err), 'err'); }
+  }
+
+  // ---------- Edit mode ----------
+  let editing = null;
+
+  function startEdit(art) {
+    editing = art;
+    clearPrepared();
+    $('image').value = '';
+    $('title').value = art.title || '';
+    $('year').value = art.year || '';
+    $('medium').value = art.medium || '';
+    $('dimensions').value = art.dimensions || '';
+    $('description').value = art.description || '';
+    showPreview(art.src);
+    $('editor-title').textContent = `Edit “${art.title || 'Untitled'}”`;
+    $('publish').textContent = 'Save changes';
+    $('cancel-edit').hidden = false;
+    $('export').hidden = true;
+    $('editor-panel').classList.add('is-editing');
+    setMsg($('upload-msg'), '', 'info');
+    $('editor-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('title').focus({ preventScroll: true });
+  }
+
+  function endEdit() {
+    editing = null;
+    clearPrepared();
+    $('upload-form').reset();
+    showPreview(null);
+    $('editor-title').textContent = 'Add a new painting';
+    $('publish').textContent = 'Publish to gallery';
+    $('cancel-edit').hidden = true;
+    $('export').hidden = false;
+    $('editor-panel').classList.remove('is-editing');
+  }
+  $('cancel-edit').addEventListener('click', () => { endEdit(); setMsg($('upload-msg'), '', 'info'); });
+
+  function requireConnection(msgEl) {
+    if (connected()) return true;
+    $('settings-panel').open = true;
+    setMsg(msgEl, 'Fill in and save the GitHub connection settings first.', 'err');
+    return false;
+  }
+
+  // ---------- Publish / save ----------
   $('upload-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('upload-msg');
-    if (!prepared) return setMsg(msg, 'Choose an image first.', 'err');
-    if (!settings.owner || !settings.repo || !settings.token) {
-      $('settings-panel').open = true;
-      return setMsg(msg, 'Fill in and save the GitHub connection settings first.', 'err');
-    }
+    const fields = readFields();
+    if (!fields.title) return setMsg(msg, 'Add a title.', 'err');
+    if (!editing && !prepared) return setMsg(msg, 'Choose an image first.', 'err');
+    if (!requireConnection(msg)) return;
 
     const btn = $('publish');
     btn.disabled = true;
     try {
-      const id = `${slugify($('title').value)}-${Date.now().toString(36)}`;
-      const imagePath = `images/${id}.${prepared.ext}`;
-      setMsg(msg, 'Uploading image…', 'info');
-      const base64 = await blobToBase64(prepared.blob);
-      const entry = await GitHubStore.addArtwork(imagePath, base64, () => {
+      if (editing) {
+        const id = editing.id;
+        let imageChange = null;
+        if (prepared) {
+          setMsg(msg, 'Uploading new image…', 'info');
+          const src = await GitHubStore.uploadImage(`${slugify(fields.title)}-${Date.now().toString(36)}`, prepared);
+          imageChange = { src, width: prepared.width, height: prepared.height };
+        }
+        setMsg(msg, 'Saving changes…', 'info');
+        const items = await GitHubStore.updateManifest((list) => {
+          const entry = list.find((a) => a.id === id);
+          if (!entry) throw new Error('That painting is no longer in the gallery (it may have been removed).');
+          Object.assign(entry, fields, imageChange || {});
+          return `Update "${fields.title}"`;
+        });
+        endEdit();
+        renderList(items);
+        setMsg(msg, `Saved “${fields.title}”. The site updates in a minute or two.`, 'ok');
+      } else {
+        const id = `${slugify(fields.title)}-${Date.now().toString(36)}`;
+        setMsg(msg, 'Uploading image…', 'info');
+        const src = await GitHubStore.uploadImage(id, prepared);
         setMsg(msg, 'Updating gallery…', 'info');
-        return readEntry(id, imagePath);
-      });
-      setMsg(msg, `“${entry.title}” was published. It will appear on the site in a minute or two while GitHub Pages updates.`, 'ok');
-      $('upload-form').reset();
-      $('preview').textContent = '';
-      prepared = null;
+        const items = await GitHubStore.updateManifest((list) => {
+          list.push({ id, src, width: prepared.width, height: prepared.height, ...fields });
+          return `Add "${fields.title}" to gallery`;
+        });
+        endEdit();
+        renderList(items);
+        setMsg(msg, `“${fields.title}” was published. It will appear on the site in a minute or two.`, 'ok');
+      }
     } catch (err) {
       console.error(err);
       setMsg(msg, friendlyError(err), 'err');
@@ -238,6 +375,33 @@
       btn.disabled = false;
     }
   });
+
+  // ---------- Remove ----------
+  async function removeArt(art, btn) {
+    const msg = $('manage-msg');
+    if (!requireConnection(msg)) return;
+    if (!confirm(`Remove “${art.title || 'Untitled'}” from the gallery?`)) return;
+    btn.disabled = true;
+    try {
+      setMsg(msg, 'Removing…', 'info');
+      const items = await GitHubStore.updateManifest((list) => {
+        const i = list.findIndex((a) => a.id === art.id);
+        if (i !== -1) list.splice(i, 1);
+        return `Remove "${art.title}" from gallery`;
+      });
+      if (editing && editing.id === art.id) endEdit();
+      renderList(items);
+      // Best effort: delete the image file too, unless another entry still uses it.
+      if (art.src && art.src.startsWith('images/') && !items.some((a) => a.src === art.src)) {
+        try { await GitHubStore.deleteFile(art.src, `Delete image ${art.src}`); } catch (err) { console.warn('Image not deleted', err); }
+      }
+      setMsg(msg, `Removed “${art.title}”. The site updates in a minute or two.`, 'ok');
+    } catch (err) {
+      console.error(err);
+      setMsg(msg, friendlyError(err), 'err');
+      btn.disabled = false;
+    }
+  }
 
   // ---------- Offline fallback: download files to add manually ----------
   function download(blob, name) {
@@ -252,14 +416,15 @@
 
   $('export').addEventListener('click', async () => {
     const msg = $('upload-msg');
+    const fields = readFields();
     if (!prepared) return setMsg(msg, 'Choose an image first.', 'err');
-    if (!$('title').value.trim()) return setMsg(msg, 'Add a title first.', 'err');
+    if (!fields.title) return setMsg(msg, 'Add a title first.', 'err');
     try {
-      const id = `${slugify($('title').value)}-${Date.now().toString(36)}`;
+      const id = `${slugify(fields.title)}-${Date.now().toString(36)}`;
       const fileName = `${id}.${prepared.ext}`;
       const res = await fetch(`gallery.json?v=${Date.now()}`);
       const items = res.ok ? await res.json() : [];
-      items.push(readEntry(id, `images/${fileName}`));
+      items.push({ id, src: `images/${fileName}`, width: prepared.width, height: prepared.height, ...fields });
       download(prepared.blob, fileName);
       download(new Blob([JSON.stringify(items, null, 2) + '\n'], { type: 'application/json' }), 'gallery.json');
       setMsg(msg, `Downloaded ${fileName} and gallery.json. Put the image in the images/ folder and replace gallery.json with the new one.`, 'ok');
@@ -267,4 +432,6 @@
       setMsg(msg, err.message, 'err');
     }
   });
+
+  refreshList();
 })();

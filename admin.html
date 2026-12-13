@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Upload Artwork</title>
+  <title>Manage Paintings</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23122a5c%22/%3E%3Ccircle cx=%2216%22 cy=%2214%22 r=%226%22 fill=%22%23f0623a%22/%3E%3Crect x=%224%22 y=%2221%22 width=%2224%22 height=%223%22 rx=%221.5%22 fill=%22%235fb3d9%22/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231f1d1a%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%225%22 fill=%22%23c8553d%22/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="site-header">
-    <h1>Upload Artwork</h1>
-    <p class="tagline"><a class="back-link" href="./">← Back to gallery</a></p>
+<body class="admin-page">
+  <header class="admin-header">
+    <h1>Manage paintings</h1>
+    <p><a href="./">← Back to the site</a></p>
   </header>
 
   <main class="admin">
     <details class="panel" id="settings-panel">
       <summary>GitHub connection settings</summary>
-      <p><small>Saved only in this browser. See README for how to create the access token.</small></p>
+      <p><small>Saved only in this browser. See the README for how to create the access token.</small></p>
       <form id="settings-form">
         <div class="row">
           <div class="field">
@@ -49,12 +49,13 @@
       </form>
     </details>
 
-    <section class="panel">
-      <h2>New piece</h2>
+    <section class="panel" id="editor-panel">
+      <h2 id="editor-title">Add a new painting</h2>
+      <p class="msg info editing-banner">You're editing an existing painting. Choose a new image only if you want to replace the photo.</p>
       <form id="upload-form">
         <div class="field">
           <label for="image">Image</label>
-          <input type="file" id="image" accept="image/*" required>
+          <input type="file" id="image" accept="image/*">
           <small>Large photos are automatically resized to 2000px on the long edge.</small>
           <div class="preview" id="preview"></div>
         </div>
@@ -69,7 +70,7 @@
           </div>
           <div class="field">
             <label for="medium">Medium</label>
-            <input type="text" id="medium" maxlength="120" placeholder="Oil on canvas">
+            <input type="text" id="medium" maxlength="120" value="Oil on canvas">
           </div>
           <div class="field">
             <label for="dimensions">Size</label>
@@ -78,14 +79,22 @@
         </div>
         <div class="field">
           <label for="description">Description</label>
-          <textarea id="description" maxlength="2000" placeholder="The story behind the piece, technique, availability…"></textarea>
+          <textarea id="description" maxlength="2000" placeholder="The story behind the piece, technique, whether it's for sale…"></textarea>
         </div>
         <div class="actions">
-          <button class="btn" type="submit" id="publish">Publish to gallery</button>
+          <button class="btn btn-sun" type="submit" id="publish">Publish to gallery</button>
+          <button class="btn secondary" type="button" id="cancel-edit" hidden>Cancel editing</button>
           <button class="btn secondary" type="button" id="export">Download files instead</button>
         </div>
         <p class="msg" id="upload-msg" role="status"></p>
       </form>
+    </section>
+
+    <section class="panel">
+      <h2>Your paintings</h2>
+      <p><small>Newest first. Changes appear on the site a minute or two after saving.</small></p>
+      <ul class="manage-list" id="manage-list"></ul>
+      <p class="msg" id="manage-msg" role="status"></p>
     </section>
   </main>
 

@@ -1,38 +1,222 @@
 [
   {
-    "id": "sample-tide",
-    "src": "images/sample-tide.svg",
-    "title": "Evening Tide",
-    "year": "2025",
-    "medium": "Oil on canvas",
-    "dimensions": "80 × 100 cm",
-    "description": "Placeholder artwork. Replace this with a real piece using the upload page."
-  },
-  {
-    "id": "sample-field",
-    "src": "images/sample-field.svg",
-    "title": "The Long Field",
-    "year": "2024",
-    "medium": "Acrylic on board",
-    "dimensions": "120 × 80 cm",
-    "description": "Placeholder artwork. Late summer light across a fallow field, painted from memory."
-  },
-  {
-    "id": "sample-still",
-    "src": "images/sample-still.svg",
-    "title": "Still Life with Oranges",
-    "year": "2024",
-    "medium": "Gouache on paper",
-    "dimensions": "45 × 45 cm",
-    "description": "Placeholder artwork."
-  },
-  {
-    "id": "img-1525-mxja20g9",
-    "src": "images/img-1525-mxja20g9.jpg",
-    "title": "IMG 1525",
+    "id": "heading-home",
+    "src": "images/7c51c0d9-4e1f-4e19-aac3-fe09bec2eed5.jpg",
+    "width": 1200,
+    "height": 1600,
+    "title": "Heading Home",
     "year": "",
-    "medium": "",
+    "medium": "Oil on canvas",
     "dimensions": "",
-    "description": "asnsanfafpnpo ow pwd wofjwepof wep powjfpoj fpweo owowej fpw"
+    "description": ""
+  },
+  {
+    "id": "quiet-inlet",
+    "src": "images/241de52b-79d5-487e-844d-54658fa0ff60.jpg",
+    "width": 1200,
+    "height": 1600,
+    "title": "Quiet Inlet",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "golden-haze",
+    "src": "images/c53e37d3-539e-403b-95a0-6d30d818c663.jpg",
+    "width": 1199,
+    "height": 1600,
+    "title": "Golden Haze",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "yellow-morning",
+    "src": "images/a39e2aae-febe-4b9f-a6e2-068ac432e570.jpg",
+    "width": 1200,
+    "height": 1600,
+    "title": "Yellow Morning",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "white-cloud-dark-sky",
+    "src": "images/50d1b3f8-a996-4019-ae9d-986bc842588f.jpg",
+    "width": 897,
+    "height": 1214,
+    "title": "White Cloud, Dark Sky",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "along-the-rocks",
+    "src": "images/86cdba3b-92b8-4dfc-96e3-bbc2fc3433ac.jpg",
+    "width": 1600,
+    "height": 1200,
+    "title": "Along the Rocks",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "evening-clouds-over-the-sea",
+    "src": "images/d516d37d-5f52-4c8a-bbd1-a9211a2b2d53.jpg",
+    "width": 1600,
+    "height": 1178,
+    "title": "Evening Clouds over the Sea",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "blue-headland",
+    "src": "images/7f270c77-1b45-4d76-a75f-5d9ab9054417.jpg",
+    "width": 1179,
+    "height": 855,
+    "title": "Blue Headland",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "house-beneath-a-big-sky",
+    "src": "images/f2298eed-4aee-48d8-8203-241ef99fe323.jpg",
+    "width": 1293,
+    "height": 1600,
+    "title": "House Beneath a Big Sky",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "lilac-evening",
+    "src": "images/06585204-9dff-44e0-baf6-62457201189f.jpg",
+    "width": 1517,
+    "height": 1599,
+    "title": "Lilac Evening",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "dune-path",
+    "src": "images/c0e3732c-b897-48a0-aa32-8309dd4b6d38.jpg",
+    "width": 1600,
+    "height": 1600,
+    "title": "Dune Path",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "storm-light",
+    "src": "images/4e644244-9f4b-4fd5-b430-0ab624cccde4.jpg",
+    "width": 1379,
+    "height": 1390,
+    "title": "Storm Light",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "breaking-wave",
+    "src": "images/9cb030ef-6c1a-4f2f-bf6b-799820fc7b1a.jpg",
+    "width": 1600,
+    "height": 1600,
+    "title": "Breaking Wave",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "cloud-tower",
+    "src": "images/62ac5841-4f13-43ab-8561-6dbce8c3b1a0.jpg",
+    "width": 1440,
+    "height": 1432,
+    "title": "Cloud Tower",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "red-sky-low-tide",
+    "src": "images/08960a5e-054a-4324-8bce-7e1919127057.jpg",
+    "width": 1575,
+    "height": 1600,
+    "title": "Red Sky, Low Tide",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "the-jetty",
+    "src": "images/d8a3ebab-c698-47c8-a5b5-34fb6600fb97.jpg",
+    "width": 1569,
+    "height": 1600,
+    "title": "The Jetty",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "harbour-lighthouse",
+    "src": "images/8315dc2f-8be0-40ae-ade0-f43dd9614b02.jpg",
+    "width": 1440,
+    "height": 1440,
+    "title": "Harbour Lighthouse",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "swirling-sun",
+    "src": "images/eb892521-a8b8-4c5d-9ba4-53cd52c28676.jpg",
+    "width": 1200,
+    "height": 1600,
+    "title": "Swirling Sun",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "sunset-burst",
+    "src": "images/5b686529-6d09-4d2c-ab64-b1ceeb90f873.jpg",
+    "width": 1600,
+    "height": 1202,
+    "title": "Sunset Burst",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  {
+    "id": "sun-on-the-wet-sand",
+    "src": "images/19ed3c89-8462-4a2d-bde1-55ee7f339b57.jpg",
+    "width": 1600,
+    "height": 1577,
+    "title": "Sun on the Wet Sand",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "",
+    "description": ""
   }
 ]

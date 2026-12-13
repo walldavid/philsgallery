@@ -1,15 +1,16 @@
-# Phil's Gallery
+# Phil Daly — Paintings
 
-A static portfolio site. Clicking a piece flips it over to show its details. New pieces are added from an upload page (`admin.html`) in the browser, with no server needed.
+A one-page static portfolio site for Phil Daly: a hero, the work, an about section and a contact form. Clicking a painting flips it over to show its details, and **View full size** on the back opens it large. Paintings are added, edited and removed from a manage page (`admin.html`) in the browser, with no server needed.
 
 ## How it works
 
 | File | Purpose |
 |---|---|
-| `index.html`, `gallery.js`, `styles.css` | The public gallery. It reads `gallery.json` and shows a flip card for each piece, newest first. |
+| `index.html`, `gallery.js`, `styles.css` | The public site. `gallery.js` reads `gallery.json` and shows a flip card for each painting, newest first. |
+| `contact.js`, `config.js` | The contact form, and the settings it sends messages with (see *Contact form* below). |
 | `gallery.json` | The list of artworks with their details. This is the only "database". |
 | `images/` | The artwork image files. |
-| `admin.html`, `admin.js` | The upload page. It resizes the photo in the browser, then commits the image and the updated `gallery.json` to GitHub. |
+| `admin.html`, `admin.js` | The manage page. It adds, edits and removes paintings by committing images and the updated `gallery.json` to GitHub. |
 
 The site is hosted on **GitHub Pages**. An upload is just a commit to the repository, and Pages republishes the site about 1–2 minutes later.
 
@@ -19,6 +20,8 @@ Each entry in `gallery.json` looks like this:
 {
   "id": "evening-tide-m1abc",
   "src": "images/evening-tide-m1abc.jpg",
+  "width": 1600,
+  "height": 1200,
   "title": "Evening Tide",
   "year": "2025",
   "medium": "Oil on canvas",
@@ -51,7 +54,23 @@ The token is stored only in that browser's local storage. It is never written in
 
 ## Editing or removing a piece
 
-There's no edit page yet. To fix a typo or remove a piece, edit `gallery.json` directly on github.com (click the file, then the pencil icon) and commit. Delete the image from `images/` too if you're removing it.
+On `admin.html`, the **Your paintings** list has an **Edit** and a **Remove** button for each painting.
+- **Edit** loads the painting's details into the form. You can also choose a new image to replace the photo.
+- **Remove** takes the painting off the site and deletes its image file.
+
+`width` and `height` are the image's pixel size. The manage page fills them in, and the site uses them to lay out the grid before the images load.
+
+## Contact form
+
+GitHub Pages only serves files and can't receive form submissions, so the form sends messages through a form service. Messages then arrive in Phil's email.
+
+1. Create a free form at [Formspree](https://formspree.io) using Phil's email address, and copy its endpoint (it looks like `https://formspree.io/f/abcdwxyz`). Any service that accepts a JSON `POST` works the same way.
+2. In `config.js`, set `contactEndpoint` to that URL. Also set `contactEmail` to Phil's address so it appears if a message fails to send.
+3. Commit. The form is live once Pages updates.
+
+Until `contactEndpoint` is set, the form opens the visitor's email app addressed to `contactEmail`. If neither is set, it says the form isn't set up yet.
+
+The form includes a hidden "honeypot" field that catches most spam bots.
 
 ## Running locally
 

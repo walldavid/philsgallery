@@ -3,29 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Phil's Gallery</title>
-  <meta name="description" content="Portfolio of original artwork.">
+  <title>Phil Daly — Paintings</title>
+  <meta name="description" content="Phil Daly paints bold, bright, loosely interpreted seascapes and sunsets in thick layers of oil.">
+  <meta property="og:title" content="Phil Daly — Paintings">
+  <meta property="og:description" content="Bold, bright seascapes and sunsets in oil.">
+  <meta property="og:image" content="https://walldavid.github.io/philsgallery/images/19ed3c89-8462-4a2d-bde1-55ee7f339b57.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23122a5c%22/%3E%3Ccircle cx=%2216%22 cy=%2214%22 r=%226%22 fill=%22%23f0623a%22/%3E%3Crect x=%224%22 y=%2221%22 width=%2224%22 height=%223%22 rx=%221.5%22 fill=%22%235fb3d9%22/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231f1d1a%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%225%22 fill=%22%23c8553d%22/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <h1>Phil's Gallery</h1>
-    <p class="tagline">Selected works — click a piece to learn more</p>
+  <a class="skip-link" href="#work">Skip to the paintings</a>
+
+  <header class="site-nav" id="top">
+    <a class="brand" href="#top">Phil Daly</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
+  <section class="hero" aria-label="Introduction">
+    <img class="hero-img" src="images/19ed3c89-8462-4a2d-bde1-55ee7f339b57.jpg" alt="" fetchpriority="high">
+    <div class="hero-scrim"></div>
+    <div class="hero-text">
+      <p class="eyebrow">Seascapes &amp; skies in oil</p>
+      <h1>Phil Daly</h1>
+      <p class="hero-lede">Bold, bright, daring paintings that merge the joy of colour with the ruggedness of the coast.</p>
+      <a class="btn btn-sun" href="#work">See the paintings</a>
+    </div>
+  </section>
+
+  <div class="palette-strip" aria-hidden="true">
+    <span style="--c:#d93a2b"></span><span style="--c:#ef7fa0"></span><span style="--c:#f39a2e"></span><span style="--c:#7b5bb3"></span><span style="--c:#2a56c6"></span>
+  </div>
+
   <main>
-    <p id="status" class="status" role="status">Loading…</p>
-    <ul id="gallery" class="gallery" aria-label="Artworks"></ul>
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Work</h2>
+        <p>Tap a painting to turn it over.</p>
+      </div>
+      <p id="status" class="status" role="status">Loading paintings…</p>
+      <ul id="gallery" class="gallery" aria-label="Paintings"></ul>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <figure class="about-art">
+        <img src="images/9cb030ef-6c1a-4f2f-bf6b-799820fc7b1a.jpg" alt="Painting of a wave breaking against rocks under a pale evening sky" loading="lazy" width="1600" height="1600">
+      </figure>
+      <div class="about-text">
+        <h2 id="about-title">About</h2>
+        <ul class="credentials">
+          <li>Hons Degree in Fine Art Painting</li>
+          <li>Post Graduate Diploma in Art Education</li>
+        </ul>
+        <p class="lead">My works feature very loosely interpreted seascapes and sunsets prominently. I've lived my whole life steps away from the sea, and I find it the most meaningful inspiration. My pieces attempt to merge the joy of colour with the ruggedness of the coast to create bold, bright, daring pieces.</p>
+        <p>I have been a full-time secondary school art teacher in Balbriggan for over 10 years now, and I find the balance between being an Artist teacher and a teacher Artist challenging, but it is a challenge that I rise to.</p>
+        <p>Venturing out with a camera and sketchpad early in the morning, to catch those vibrant sunrises. Reds, pinks, oranges, purples, blues bursting from behind sometimes angry, sometimes fluffy like candy floss clouds. This is the beginning of my process before hauling all the inspiration back to the studio to play with composition. Even on the way to work pulling over to capture that richness of the sky breaking on a winter's morning knowing that it will make me late.</p>
+        <blockquote class="pull">Paint is everything to me.</blockquote>
+        <p>Beginning with an undercoat of colour that will act as the foundation and building on top with layers of oil paint with thick swipes plastered across the canvas.</p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Interested in a painting, a commission, or just want to say hello? Send a message and Phil will get back to you.</p>
+      </div>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input type="text" id="c-name" name="name" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" name="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="field">
+          <label for="c-topic">About</label>
+          <select id="c-topic" name="topic">
+            <option>Buying a painting</option>
+            <option>A commission</option>
+            <option>Exhibitions &amp; events</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message" required maxlength="5000" rows="6"></textarea>
+        </div>
+        <!-- Spam trap: real people never see or fill this -->
+        <div class="hp" aria-hidden="true">
+          <label for="c-website">Website</label>
+          <input type="text" id="c-website" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field-wide form-actions">
+          <button class="btn btn-sun" type="submit" id="c-send">Send message</button>
+          <p class="form-msg" id="c-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Phil. All rights reserved.</p>
+    <p class="brand">Phil Daly</p>
+    <p>&copy; <span id="year"></span> Phil Daly. All paintings and images are the artist's own.</p>
   </footer>
 
+  <dialog id="lightbox" class="lightbox" aria-label="Painting">
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </dialog>
+
+  <script src="config.js"></script>
   <script src="gallery.js"></script>
+  <script src="contact.js"></script>
 </body>
 </html>
