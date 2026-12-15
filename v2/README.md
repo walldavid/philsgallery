@@ -19,3 +19,5 @@ V2 reads the existing gallery.json and images without modifying them. metadata.j
 - Add static artwork pages, structured data, sitemap, verified exhibition/commission content, accessibility and browser tests, deployment checks, analytics only if approved.
 - Review restored V1 masonry layout and flip animation, test focus and gestures, consider true pinch zoom.
 - Keep V1 unchanged until Phil approves migration.
+
+Public V2 uses a dedicated stylesheet based on V1's visual design; studio styles remain isolated. The preview links are in the footer.

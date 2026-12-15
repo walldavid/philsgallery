@@ -4,6 +4,14 @@ const $=id=>document.getElementById(id);
 const labels={available:'Available',reserved:'Reserved',sold:'Sold',private:'Private collection'};
 let artworks=[],visible=[],current=null,returnFocus=null,touch=null;
 const viewer=$('viewer');
+const yearEl=$('year');
+if(yearEl)yearEl.textContent=new Date().getFullYear();
+const nav=document.querySelector('.site-nav');
+if(nav){
+  const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>window.innerHeight*0.6);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+}
 function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
 function safeImage(path){return typeof path==='string'&&/^images\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp|avif)$/i.test(path)?'../'+path:''}
 function availabilityLabel(a){return labels[a.availability]||'Availability on enquiry'}
