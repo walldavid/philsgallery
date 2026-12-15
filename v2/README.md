@@ -6,7 +6,7 @@ V2 reads the existing gallery.json and images without modifying them. metadata.j
 
 ## Review checklist
 - Compare V1 and V2 on desktop and iPhone Safari.
-- Verify every painting opens, arrow keys and swipe navigation work, zoom and close work, filters and deep links work.
+- Verify every painting opens, arrow keys and swipe navigation work, zoom and close work, flip cards and deep links work.
 - Confirm title, attribution, metadata, colour and crop with Phil.
 - Try enquiry prefilling; sending is disabled until root config has a contact endpoint or email. Test actual delivery separately.
 - Edit metadata in studio preview, export, review and commit only to v2/metadata.json.
@@ -17,5 +17,5 @@ V2 reads the existing gallery.json and images without modifying them. metadata.j
 - Replace V1 token-based admin with authenticated backend, atomic publishing and protected assets; enforce raster upload limits and cleanup.
 - Generate real responsive image variants (gallery supports optional thumbnail and mediumImage paths, but no variants generated yet); verify widths and benchmark Lighthouse.
 - Add static artwork pages, structured data, sitemap, verified exhibition/commission content, accessibility and browser tests, deployment checks, analytics only if approved.
-- Review gallery card design (V2 uses direct viewer instead of flip animation), test focus and gestures, consider true pinch zoom.
+- Review restored V1 masonry layout and flip animation, test focus and gestures, consider true pinch zoom.
 - Keep V1 unchanged until Phil approves migration.
